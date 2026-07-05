@@ -11,21 +11,21 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@ka-libs/utils": "^1.1.0",
     "@rollup/plugin-commonjs": "^28.0.1",
     "@rollup/plugin-node-resolve": "^15.3.0",
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.1.1",
     "@types/node": "^22.20.0",
     "esbuild": "^0.28.1",
+    "mkdirp": "^3.0.1",
     "rollup": "^4.28.0",
     "rollup-plugin-dts": "^6.4.1",
     "rollup-plugin-esbuild": "^6.2.1",
     "rollup-plugin-typescript2": "^0.36.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.22.4",
-    "typescript": "^5.9.3",
-    "@ka-libs/utils": "^1.0.6",
-    "mkdirp": "^3.0.1"
+    "typescript": "^5.9.3"
   },
   "rollup": {
     "ka-crypto": {

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { mkdirp } from "mkdirp";
-import { Helper } from "../../ka-utils/src/exports";
+import { Helper } from "@ka-libs/utils";
 
 class ModuleInfo {
 	name: string = "";
