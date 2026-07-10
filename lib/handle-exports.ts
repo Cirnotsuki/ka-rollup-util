@@ -228,10 +228,10 @@ export async function handleExports(fileExports: string) {
 			set.add(info.text);
 			continue;
 		}
-		const fileName = Helper.toKebabCase(info.name);
-		const filePath = path.join(dirExports, fileName + path.extname(fileExports));
+		const fileName = Helper.toKebabCase(info.name) + path.extname(fileExports);
+		const filePath = path.join(dirExports, fileName);
 		const relativeToSource = getRelativePath(path.dirname(filePath), path.resolve(dirSrc, info.filePath));
-
+		
 		mkdirp.sync(path.dirname(filePath));
 
 		const contents: string[] = [];

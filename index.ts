@@ -9,7 +9,15 @@ import { handlePackage } from "./lib/handle-package.js";
 import { rollupTypes } from "./lib/rollup-types.js";
 
 const KaLibs = path.resolve("../");
+const targets = process.argv.slice(2); // 去掉前两个系统参数
 
+function dirNotInTarget(dir: string) {
+	// 没有指定目标，则默认全部
+	if (targets.length === 0) {
+		return false;
+	}
+	return targets.every((target) => !dir.includes(target)); // 指定了目标，则过滤掉不在目标中的
+}
 (async function () {
 	const pkgPath = path.resolve("./package.json");
 	const pkg = fs.existsSync(pkgPath) ? JSON.parse(fs.readFileSync(pkgPath, "utf-8")) : {};
@@ -19,6 +27,7 @@ const KaLibs = path.resolve("../");
 
 	for (const dir of dirs) {
 		if (!dir.startsWith("ka-")) continue;
+		if (dirNotInTarget(dir)) continue;
 		const configPath = path.resolve(KaLibs, dir, "rollup.config.js");
 		if (!fs.existsSync(configPath)) continue;
 
