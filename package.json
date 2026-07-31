@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "roll": "tsx index.ts",
+    "roll": " nvm use 20.16.0 && tsx index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "type": "module",
