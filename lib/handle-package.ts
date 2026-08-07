@@ -13,7 +13,7 @@ export async function handlePackage(pkgPath: string, config: RollUpConfig, expor
 	const rootDir = path.dirname(config.dist);
 	function mergeExports(
 		route: string,
-		type: 'types' | 'import' | 'require',
+		method: 'types' | 'import' | 'require',
 		relativePath: string,
 		cb?: (relativePath: string) => {} | void,
 	) {
@@ -26,7 +26,7 @@ export async function handlePackage(pkgPath: string, config: RollUpConfig, expor
 			...pkg.exports,
 			[route]: {
 				...pkg.exports[route],
-				[type]: relativePath,
+				[method]: relativePath,
 			},
 		};
 
@@ -66,7 +66,9 @@ export async function handlePackage(pkgPath: string, config: RollUpConfig, expor
 		const name = Helper.toKebabCase(file.name);
 
 		mergeExports(name, 'import', `./dist/esm/${file.locate.replace(/^\.\//, '')}.js`);
-		mergeExports(name, 'types', `./dist/types/${file.name}.d.ts`);
+		if (!mergeExports(name, 'types', `./dist/types/${file.name}.d.ts`)) {
+			mergeExports(name, 'types', `./dist/types/${path.basename(file.locate, '.js')}.d.ts`);
+		};
 	});
 
 	pkg.publishConfig = {
