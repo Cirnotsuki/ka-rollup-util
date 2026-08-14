@@ -37,6 +37,11 @@
       "build": true,
       "buildBundle": true,
       "buildTypes": true
+    },
+    "ka-buildc": {
+      "build": true,
+      "buildBundle": true,
+      "buildTypes": true
     }
   }
 }

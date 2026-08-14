@@ -16,14 +16,23 @@ export function extractExports(exportFile: string) {
 		if (!line) continue;
 		if (!line.startsWith('export ')) continue;
 
-		const [name, locate] = line
-			.replace(/export\s?\{?\s?(\w+)\s?\}?\s?from\s?['"](.*?)['"];/, '$1,$2')
+		const [_name, locate] = line
+			.replace(/export\s?(.+)\s?from\s?['"](.*?)['"];/, '$1,$2')
 			.trim()
 			.split(',');
 
-        result.push({
-			name,
-			locate,
+		let name = _name.trim();
+
+		if (name.startsWith('{')) {
+			name = name.replace(/^\{/, '').replace(/\}$/, '').trim();
+		}
+
+		name.split(',').forEach((n) => {
+			const [exportName] = n.split('as').reverse();
+			result.push({
+				name: exportName.trim(),
+				locate: locate.trim(),
+			});
 		});
 		// const [name, locate] = { aesDecrypt } from './cripter/aesDecrypt'.split(' from ');
 	}

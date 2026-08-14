@@ -86,6 +86,8 @@ function dirNotInTarget(dir: string) {
 		if (fileExports) {
 			const exportFiles = extractExports(path.resolve(copyInputDir, fileExports));
 
+			console.log('exportFiles => ', exportFiles);
+
 			// const exportFiles = await handleExports(path.resolve(copyInputDir, fileExports));
 			if (opt.buildTypes) {
 				for (const file of exportFiles) {
